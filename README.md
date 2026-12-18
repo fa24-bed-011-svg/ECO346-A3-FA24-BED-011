@@ -1,5 +1,5 @@
 # ECO346-A3-FA24-BED-011
-
+**QUESTION01**
 To prepare the 2023 solar data, I first filtered the **owid_energy_solar.csv** file and kept only the countries that had a recorded value for **solar_share_elec**. I also removed regional and income groups by excluding rows with missing **iso_code** values or codes starting with **OWID_**. After cleaning the data, 210 countries remained.
 Next, I joined the cleaned data with the 177 map units in **world_ne110.gpk** using three different keys: **ISO_A3**, **ISO_A3_EH**, and **ADM0_A3**. The results showed that **ISO_A3** and **ADM0_A3** matched 167 map units each, while **ISO_A3_EH** gave the highest number of matches, with 169.
 After checking the unmatched records using anti-joins, I found that 7 map units (excluding Antarctica) had no matching solar data. These included French Southern and Antarctic Lands, Kosovo, Lesotho, Northern Cyprus, Somaliland, Ukraine, and Western Sahara. In the other direction, 41 data rows could not be matched to any map polygon.
@@ -7,3 +7,7 @@ One reason for the mismatches is that Natural Earth uses the placeholder code **
 According to my registration number (FA24-BED-011), where k = 11, my assigned focus country is Australia (AUS). Its solar share of electricity generation in 2023 was 16.473%, and it matched successfully with the map.
 Finally, I created a world map using the Equal Earth projection and removed Antarctica. I used the sequential YlOrRd colour palette to show differences in solar electricity shares, while areas with missing data were shown in grey and labelled "No data". The final map was saved as **figures/q1_solar_share_2023_equal_earth.sv**`.
 ![2023 Solar Share Map](figures/q1_solar_share_2023_equal_earth.svg)
+
+**QUESTION02**
+I used the Equal Earth projection for my choropleth map because it shows countries according to their actual land area more accurately. In comparison, Web Mercator greatly changes the apparent size of countries, especially those located far from the equator. In my calculations, Europe's share of the total map area increases from 17.1% in Equal Earth to 31.1% in Web Mercator. On the other hand, Africa's share decreases from 22.2% to just 10.2%. This makes Europe appear much larger than Africa, even though Africa is actually bigger. Therefore, Web Mercator can give viewers a misleading impression of the global distribution of solar power. Equal Earth provides a fairer visual comparison and is more suitable for presenting this data.
+![Web Mercator vs Equal Earth Projection](figures/q2_mercator_vs_equal_earth.svg)
